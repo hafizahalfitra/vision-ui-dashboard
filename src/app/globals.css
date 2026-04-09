@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Definisi Variabel CSS standar Vision UI */
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --bg-dark: #060b28; /* Warna dasar super gelap */
+  --bg-glow-main: #0a143d; /* Warna biru glow samar */
+  --bg-glow-highlight: rgba(0, 117, 255, 0.15); /* Warna aura biru terang */
+}
+
+/* Base Style dengan layered radial gradients untuk efek glow */
+@layer base {
+  body {
+    color: white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Trik Layered Radial Gradients untuk meniru Figma */
+    background-color: var(--bg-dark);
+    background-image: 
+      /* Aura 1: Di sudut kiri atas (dekat Sidebar) */
+      radial-gradient(at 10% 10%, var(--bg-glow-highlight) 0px, transparent 40%),
+      /* Aura 2: Di tengah agak ke kanan (di bawah chart area) */
+      radial-gradient(at 70% 60%, rgba(5, 205, 153, 0.08) 0px, transparent 40%),
+      /* Aura 3: Glow samar di seluruh latar */
+      radial-gradient(at center, var(--bg-glow-main) 0px, var(--bg-dark) 100%);
+    
+    background-attachment: fixed; /* Glow tetap di posisi saat scroll */
+    background-size: cover;
+  }
+}
+
+/* Custom Components & Utilities */
+@layer components {
+  /* Efek Glassmorphism Vision UI yang disempurnakan */
+  .glass-card {
+    /* Sedikit lebih gelap agar glow background terlihat */
+    background-color: rgba(6, 11, 40, 0.6); 
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+    
+    /* Gradien halus internal card */
+    background-image: linear-gradient(
+      127.09deg, 
+      rgba(255, 255, 255, 0.05) 0%, 
+      rgba(255, 255, 255, 0.01) 100%
+    );
+  }
+
+  /* Animasi halus saat halaman dimuat */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar modern */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 117, 255, 0.5);
+}
